@@ -9,8 +9,19 @@ export default {
     define: { "process.env.BUILD_ID": `"${Date.now().toString(36)}"` },
   }),
 
+  /** @type {() => import("bun").BuildConfig} */
+  BUN_SERVER_OPTIONS: () => ({
+    alias: { "@cms": "./src/@cms" },
+    define: { "process.env.BUILD_ID": `"${Date.now().toString(36)}"` },
+  }),
+
   /** @type {() => import("esbuild").BuildOptions} */
   ESBUILD_BROWSER_OPTIONS: () => ({
+    alias: { "@cms": "./src/@cms" },
+  }),
+
+  /** @type {() => import("bun").BuildConfig} */
+  BUN_BROWSER_OPTIONS: () => ({
     alias: { "@cms": "./src/@cms" },
   }),
 

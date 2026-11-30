@@ -41,7 +41,6 @@ export default function Layout(
                 <a href={slug}>{title}</a>
               ))}
             </nav>
-            <span>Built with Jeasx · SQLite · blocks</span>
           </footer>
         </body>
       </html>
