@@ -1,5 +1,5 @@
 import db from "@cms/core/db";
-import download from "@cms/media/file-download";
+import download from "@cms/media/download";
 import { saveFile } from "@cms/media/files";
 import { detectType } from "@cms/media/mime";
 import assert from "node:assert/strict";
