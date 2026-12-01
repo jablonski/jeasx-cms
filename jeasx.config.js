@@ -5,25 +5,19 @@ import querystring from "node:querystring";
 export default {
   /** @type {() => import("esbuild").BuildOptions} */
   ESBUILD_SERVER_OPTIONS: () => ({
-    alias: { "@cms": "./src/@cms" },
-    define: { "process.env.BUILD_ID": `"${Date.now().toString(36)}"` },
-  }),
-
-  /** @type {() => import("bun").BuildConfig} */
-  BUN_SERVER_OPTIONS: () => ({
-    alias: { "@cms": "./src/@cms" },
     define: { "process.env.BUILD_ID": `"${Date.now().toString(36)}"` },
   }),
 
   /** @type {() => import("esbuild").BuildOptions} */
-  ESBUILD_BROWSER_OPTIONS: () => ({
-    alias: { "@cms": "./src/@cms" },
+  ESBUILD_BROWSER_OPTIONS: () => ({}),
+
+  /** @type {() => import("bun").BuildConfig} */
+  BUN_SERVER_OPTIONS: () => ({
+    define: { "process.env.BUILD_ID": `"${Date.now().toString(36)}"` },
   }),
 
   /** @type {() => import("bun").BuildConfig} */
-  BUN_BROWSER_OPTIONS: () => ({
-    alias: { "@cms": "./src/@cms" },
-  }),
+  BUN_BROWSER_OPTIONS: () => ({}),
 
   /** @type {(fastify: import("fastify").FastifyInstance) => import("fastify").FastifyInstance} */
   FASTIFY_SERVER: (fastify) =>
