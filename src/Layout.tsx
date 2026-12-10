@@ -14,10 +14,13 @@ export default function Layout(
       <html lang="en">
         <head>
           <meta charset="utf-8" />
-          <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <meta name="viewport" content="width=device-width" />
           {description && <meta name="description" content={description} />}
           <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-          <link rel="stylesheet" href={`/styles/index.css?v=${process.env.BUILD_ID}`} />
+          <link
+            rel="stylesheet"
+            href={`/styles/index.css?v=${process.env.BUILD_ID}`}
+          />
           <title>{`${title} | JeasxCMS`}</title>
         </head>
         <body>
@@ -28,7 +31,10 @@ export default function Layout(
             </a>
             <nav>
               {navigation().map(({ slug, title }) => (
-                <a href={slug} aria-current={slug === this.request.path ? "page" : undefined}>
+                <a
+                  href={slug}
+                  aria-current={slug === this.request.path ? "page" : undefined}
+                >
                   {title}
                 </a>
               ))}

@@ -14,7 +14,7 @@ export default function Head({
   return (
     <head>
       <meta charset="utf-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <meta name="viewport" content="width=device-width" />
       <meta name="robots" content="noindex" />
       {cmsPath && <base href={`${cmsPath}/`} />}
       <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
