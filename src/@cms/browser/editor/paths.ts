@@ -104,7 +104,11 @@ export function fieldAt(page: DraftPage, path: string): Field | undefined {
   let fields: Fields | undefined;
   let field: Field | undefined;
   if (keys[0] === "blocks") {
-    field = { type: "blocks", label: "Blocks", blocks: type.blocks } satisfies BlocksField;
+    field = {
+      type: "blocks",
+      label: "Blocks",
+      blocks: type.blocks,
+    } satisfies BlocksField;
     node = page.blocks;
   } else {
     fields = type.fields; // a page field, e.g. "description" or "links.0.url"

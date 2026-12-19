@@ -3,4 +3,7 @@ import type { Role, User } from "@cms/auth/users";
 
 export type { User };
 
-export const ROLE_LABELS: Record<Role, string> = { admin: "Admin", editor: "Editor" };
+export const ROLE_LABELS: Record<Role, string> = {
+  admin: "Admin",
+  editor: "Editor",
+};

@@ -38,7 +38,11 @@ export function createLibraryActions({
     listing().files.find((file) => String(file.id) === String(id));
 
   const createFolder = async () => {
-    const name = await promptDialog({ title: "New folder", label: "Name", confirmLabel: "Create" });
+    const name = await promptDialog({
+      title: "New folder",
+      label: "Name",
+      confirmLabel: "Create",
+    });
     if (name) {
       const created = json("POST", "api/folders", { name, parent: current() });
       await change(created, "Could not create folder");
@@ -96,7 +100,10 @@ export function createLibraryActions({
 
   const chooseFileTarget = async (id: string) => {
     const file = fileById(id)!;
-    const folder = await chooseFolder({ title: `Move »${file.name}« to…`, current: current() });
+    const folder = await chooseFolder({
+      title: `Move »${file.name}« to…`,
+      current: current(),
+    });
     if (folder !== undefined) {
       await moveFile(file.id, folder);
     }

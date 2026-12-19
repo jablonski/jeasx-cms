@@ -40,7 +40,11 @@ test("validatePage allows the homepage only when asked for", () => {
 });
 
 test("validatePage reports a taken path, except for the page itself", () => {
-  const saved = savePage({ type: "page", title: "Validation Taken", blocks: [] });
+  const saved = savePage({
+    type: "page",
+    title: "Validation Taken",
+    blocks: [],
+  });
   assert.ok("page" in saved && saved.page, JSON.stringify(saved));
   const id = (saved as { page: { id: number } }).page.id;
   const clash = validatePage({ title: "Validation Taken" }, "page", type, null);
@@ -55,5 +59,8 @@ test("validatePage stores the page fields and blocks as one flat JSON", () => {
     type,
     null,
   );
-  assert.deepEqual(JSON.parse(values.content), { description: "d", blocks: [] });
+  assert.deepEqual(JSON.parse(values.content), {
+    description: "d",
+    blocks: [],
+  });
 });

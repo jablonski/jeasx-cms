@@ -62,7 +62,11 @@ export function listFolders(): FolderSummary[] {
        (SELECT COUNT(*) FROM folders c WHERE c.parent_id = f.id) AS folderCount
      FROM folders f ORDER BY f.name COLLATE NOCASE`,
   );
-  return rows.map((r) => ({ ...toFolder(r), fileCount: r.fileCount, folderCount: r.folderCount }));
+  return rows.map((r) => ({
+    ...toFolder(r),
+    fileCount: r.fileCount,
+    folderCount: r.folderCount,
+  }));
 }
 
 const MAX_FOLDER_NAME = 80;

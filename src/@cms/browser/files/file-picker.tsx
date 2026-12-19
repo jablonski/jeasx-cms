@@ -72,7 +72,9 @@ export async function pickFile({ imagesOnly = true } = {}): Promise<string | nul
         return render();
       }
       if (target.closest("[data-upload]")) {
-        const [file] = await chooseFiles({ accept: imagesOnly ? "image/*" : "" });
+        const [file] = await chooseFiles({
+          accept: imagesOnly ? "image/*" : "",
+        });
         if (!file) {
           return;
         }

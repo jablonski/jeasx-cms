@@ -151,7 +151,11 @@ function checkPageType(name: string, pageType: Unchecked, types: Set<string>, er
   if (typeof pageType?.label !== "string" || !pageType.label) {
     errors.push(`${where}: "label" is required`);
   }
-  checkFields(pageType?.fields ?? {}, where, { blockTypes: types, allowBlocks: false, errors });
+  checkFields(pageType?.fields ?? {}, where, {
+    blockTypes: types,
+    allowBlocks: false,
+    errors,
+  });
   // page fields sit beside the page's own properties (page.description, page.blocks)
   for (const name of Object.keys(pageType?.fields ?? {})) {
     if (RESERVED_PAGE_FIELDS.includes(name)) {

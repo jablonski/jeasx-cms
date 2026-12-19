@@ -6,9 +6,18 @@ const hex = (s: string) => Buffer.from(s, "hex");
 const latin = (s: string) => Buffer.from(s, "latin1");
 
 test("images and PDFs are recognized by their content", () => {
-  assert.deepEqual(detectType(hex("ffd8ffe000"), "x.txt"), { ext: "jpg", mime: "image/jpeg" });
-  assert.deepEqual(detectType(hex("89504e470d0a1a0a00"), "x"), { ext: "png", mime: "image/png" });
-  assert.deepEqual(detectType(latin("GIF89a"), "x.png"), { ext: "gif", mime: "image/gif" });
+  assert.deepEqual(detectType(hex("ffd8ffe000"), "x.txt"), {
+    ext: "jpg",
+    mime: "image/jpeg",
+  });
+  assert.deepEqual(detectType(hex("89504e470d0a1a0a00"), "x"), {
+    ext: "png",
+    mime: "image/png",
+  });
+  assert.deepEqual(detectType(latin("GIF89a"), "x.png"), {
+    ext: "gif",
+    mime: "image/gif",
+  });
   assert.deepEqual(detectType(latin("RIFF\0\0\0\0WEBPVP8 "), "x"), {
     ext: "webp",
     mime: "image/webp",
@@ -17,7 +26,10 @@ test("images and PDFs are recognized by their content", () => {
     ext: "avif",
     mime: "image/avif",
   });
-  assert.deepEqual(detectType(latin("%PDF-1.7"), "x.jpg"), { ext: "pdf", mime: "application/pdf" });
+  assert.deepEqual(detectType(latin("%PDF-1.7"), "x.jpg"), {
+    ext: "pdf",
+    mime: "application/pdf",
+  });
 });
 
 test("a trusted extension without matching content is not trusted", () => {
@@ -32,7 +44,10 @@ test("a trusted extension without matching content is not trusted", () => {
 });
 
 test("other files get their type from the extension, case-insensitively", () => {
-  assert.deepEqual(detectType(latin("a,b"), "Data.CSV"), { ext: "csv", mime: "text/csv" });
+  assert.deepEqual(detectType(latin("a,b"), "Data.CSV"), {
+    ext: "csv",
+    mime: "text/csv",
+  });
   assert.deepEqual(detectType(latin("x"), "archive.tar.gz"), {
     ext: "gz",
     mime: "application/gzip",

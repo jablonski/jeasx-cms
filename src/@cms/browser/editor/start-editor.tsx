@@ -133,7 +133,12 @@ export function startEditor(root: HTMLElement, { page, schema, stylesheets }: Ed
     markErrors: () => errorMarks.markErrors(),
   });
   const dialogs = createSideDialogs(editor, drawer);
-  const errorMarks = createErrorMarks({ editor, drawer, frame, blockEl: preview.blockEl });
+  const errorMarks = createErrorMarks({
+    editor,
+    drawer,
+    frame,
+    blockEl: preview.blockEl,
+  });
   const save = createSave({
     state,
     render,

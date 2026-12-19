@@ -180,7 +180,10 @@ function checkVersion(id: number, baseVersion: unknown): SaveOutcome | undefined
     return { errors: [{ message: "Page not found" }] };
   }
   if (baseVersion != null && current.version !== Number(baseVersion)) {
-    return { conflict: true, errors: [{ message: "The page was changed by someone else" }] };
+    return {
+      conflict: true,
+      errors: [{ message: "The page was changed by someone else" }],
+    };
   }
   return undefined;
 }
@@ -282,7 +285,12 @@ export function duplicatePage(id: number | null): number | undefined {
     slug = `${base}-${n}`;
   }
   const { id: _id, version: _version, updatedAt: _updatedAt, ...content } = page;
-  const { page: copy, errors } = savePage({ ...content, title, slug, status: "draft" });
+  const { page: copy, errors } = savePage({
+    ...content,
+    title,
+    slug,
+    status: "draft",
+  });
   if (!copy) {
     console.error(errors);
     return undefined;

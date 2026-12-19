@@ -38,10 +38,7 @@ export function confirmUsage({
  * deletes it anyway (`&force=1`). Resolves null if the editor kept it.
  * @param url the API URL with its query (e.g. "api/files?id=3")
  */
-export async function deleteWithUsageCheck(
-  url: string,
-  prompt: { title: string; intro: string },
-) {
+export async function deleteWithUsageCheck(url: string, prompt: { title: string; intro: string }) {
   const res = await request("DELETE", url);
   if (res.ok || res.status !== 409) {
     return res;

@@ -15,7 +15,11 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import "./setup";
 
-const block = (heading: string) => ({ id: "a1", type: "text", data: { heading } });
+const block = (heading: string) => ({
+  id: "a1",
+  type: "text",
+  data: { heading },
+});
 const input = (slug: string, extra: object = {}) => ({
   type: "page",
   title: "Title",
@@ -54,10 +58,18 @@ test("savePage never turns text without usable characters into the homepage", ()
 
 test("savePage detects changes made by someone else", () => {
   const { page } = savePage(input("/shared"));
-  const first = savePage({ ...page, title: "Mine", baseVersion: page!.version });
+  const first = savePage({
+    ...page,
+    title: "Mine",
+    baseVersion: page!.version,
+  });
   assert.equal(first.page?.version, page!.version + 1);
 
-  const stale = savePage({ ...page, title: "Theirs", baseVersion: page!.version });
+  const stale = savePage({
+    ...page,
+    title: "Theirs",
+    baseVersion: page!.version,
+  });
   assert.equal(stale.conflict, true);
   assert.equal(getPublishedPage("/shared"), undefined);
   assert.equal(listRevisions(page!.id).length, 1); // nothing was stored
@@ -169,7 +181,11 @@ test("pageUsage finds links to a page, not to pages below its path", () => {
     input("/links-text", { blocks: linking("See [it](/linked#top).") }),
   ).page!;
   const viaField = savePage(input("/links-field", { blocks: linking("h", "/linked") })).page!;
-  savePage(input("/links-child", { blocks: linking("[child](/linked/child)", "/linked-2") }));
+  savePage(
+    input("/links-child", {
+      blocks: linking("[child](/linked/child)", "/linked-2"),
+    }),
+  );
 
   const ids = pageUsage("/linked", target.id).map((p) => p.id);
   assert.deepEqual(ids.sort(), [viaField.id, viaText.id].sort());

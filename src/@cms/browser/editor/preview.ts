@@ -93,7 +93,10 @@ export function createPreview({
     const res = await json<string>(
       "POST",
       "api/preview",
-      { page: { type: state.page.type, blocks: state.page.blocks }, editable: editor.editable },
+      {
+        page: { type: state.page.type, blocks: state.page.blocks },
+        editable: editor.editable,
+      },
       { as: "text" },
     );
     const html = res.ok ? res.data : previewError(res);

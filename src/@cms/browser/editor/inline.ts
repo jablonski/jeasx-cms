@@ -67,7 +67,9 @@ export function bindInlineEditing(doc: Document, editor: Editor) {
         }
       };
       const fallback = setTimeout(render, 1000);
-      doc.addEventListener("pointerup", () => setTimeout(render), { once: true });
+      doc.addEventListener("pointerup", () => setTimeout(render), {
+        once: true,
+      });
     } else {
       editor.updatePreview();
     }

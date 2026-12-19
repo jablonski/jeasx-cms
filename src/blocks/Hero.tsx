@@ -13,7 +13,12 @@ export default defineBlock({
   icon: "✦",
   description: "Large headline with text, button and optional background image",
   fields: {
-    heading: { type: "text", label: "Heading", required: true, default: "A bold headline" },
+    heading: {
+      type: "text",
+      label: "Heading",
+      required: true,
+      default: "A bold headline",
+    },
     text: { type: "richtext", label: "Text" },
     image: { type: "image", label: "Background image" },
     ctaLabel: { type: "text", label: "Button label" },

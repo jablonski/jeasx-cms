@@ -73,7 +73,10 @@ export function validatePage(
 
   const slugTaken = queryOne("SELECT id FROM pages WHERE slug = ? AND id IS NOT ?", slug, id);
   if (slugTaken && !errors.some((e) => e.path === "slug")) {
-    errors.push({ message: `Path ${slug} is already used by another page`, path: "slug" });
+    errors.push({
+      message: `Path ${slug} is already used by another page`,
+      path: "slug",
+    });
   }
   const values: PageValues = {
     type: typeName,

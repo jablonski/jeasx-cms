@@ -9,7 +9,11 @@ import "./setup";
 
 /** Calls the route and collects what it answers. */
 async function get(path: string, headers: Record<string, string> = {}, query: object = {}) {
-  const res = { status: 200, headers: {} as Record<string, unknown>, body: undefined as unknown };
+  const res = {
+    status: 200,
+    headers: {} as Record<string, unknown>,
+    body: undefined as unknown,
+  };
   const reply: any = {
     status: (code: number) => ((res.status = code), reply),
     type: (value: string) => ((res.headers["content-type"] = value), reply),
@@ -17,7 +21,10 @@ async function get(path: string, headers: Record<string, string> = {}, query: ob
     send: (body: unknown) => ((res.body = body), reply),
   };
   const raw = { method: "GET", headers };
-  const result = await download({ request: { ...raw, raw, path, query }, reply } as any);
+  const result = await download({
+    request: { ...raw, raw, path, query },
+    reply,
+  } as any);
   if (result instanceof Readable) {
     res.body = Buffer.concat(await result.toArray());
   } else if (result !== reply) {

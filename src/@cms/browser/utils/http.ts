@@ -51,7 +51,11 @@ export async function request<T = unknown>(
     body,
     headers,
     as = "json",
-  }: { body?: BodyInit; headers?: Record<string, string>; as?: ResponseFormat } = {},
+  }: {
+    body?: BodyInit;
+    headers?: Record<string, string>;
+    as?: ResponseFormat;
+  } = {},
 ): Promise<ApiResponse<T>> {
   try {
     const res = await fetch(url, {

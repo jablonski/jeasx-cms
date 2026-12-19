@@ -18,7 +18,12 @@ export default defineBlock({
       ],
     },
     title: { type: "text", label: "Title" },
-    text: { type: "richtext", label: "Text", required: true, default: "A short note." },
+    text: {
+      type: "richtext",
+      label: "Text",
+      required: true,
+      default: "A short note.",
+    },
   },
   Component({ kind, title, text, field }) {
     return (

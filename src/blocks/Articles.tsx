@@ -40,5 +40,8 @@ const formatDate = (value: string) => {
   const date = new Date(`${value}T00:00:00Z`);
   return Number.isNaN(date.getTime())
     ? value
-    : new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(date);
+    : new Intl.DateTimeFormat("en", {
+        dateStyle: "long",
+        timeZone: "UTC",
+      }).format(date);
 };

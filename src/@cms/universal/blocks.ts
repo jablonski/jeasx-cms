@@ -30,7 +30,9 @@ export interface BlockDefinition {
 }
 
 /** Helper passed to block components for inline editing (see BlockDefinition). */
-export type FieldHelper = ((name: string) => Record<string, unknown>) & { editing: boolean };
+export type FieldHelper = ((name: string) => Record<string, unknown>) & {
+  editing: boolean;
+};
 
 /** The stored value of a field definition. */
 type FieldValue<F extends Field> = F extends { type: "number" }
@@ -41,12 +43,17 @@ type FieldValue<F extends Field> = F extends { type: "number" }
       ? Block[]
       : F extends { type: "list"; fields: infer Item extends Fields }
         ? FieldValues<Item>[]
-        : F extends { type: "select"; options: readonly { value: infer Value }[] }
+        : F extends {
+              type: "select";
+              options: readonly { value: infer Value }[];
+            }
           ? Value
           : string;
 
 /** The stored data of a set of field definitions. */
-export type FieldValues<F extends Fields> = { -readonly [Name in keyof F]: FieldValue<F[Name]> };
+export type FieldValues<F extends Fields> = {
+  -readonly [Name in keyof F]: FieldValue<F[Name]>;
+};
 
 /** What a block component receives: its data, `Blocks` and `field`. */
 export type BlockProps<F extends Fields> = FieldValues<F> & {

@@ -6,7 +6,11 @@ import "./setup";
 
 test("isContainer finds blocks at any depth of nested lists", (t) => {
   t.after(() => delete BLOCKS.deep);
-  const blocks = { type: "blocks", label: "Content", blocks: ["text"] } as const;
+  const blocks = {
+    type: "blocks",
+    label: "Content",
+    blocks: ["text"],
+  } as const;
   const inner = { type: "list", label: "Inner", fields: { blocks } } as const;
   BLOCKS.deep = {
     type: "deep",

@@ -12,13 +12,7 @@ import { pickPage } from "@cms/browser/editor/page-picker";
 import { pickFile } from "@cms/browser/files/file-picker";
 import { toHtml } from "@cms/browser/utils/to-html";
 import { isSafeUrl } from "@cms/universal/fields";
-import {
-  BoldIcon,
-  ItalicIcon,
-  LinkIcon,
-  ListIcon,
-  UnlinkIcon,
-} from "@cms/universal/icons";
+import { BoldIcon, ItalicIcon, LinkIcon, ListIcon, UnlinkIcon } from "@cms/universal/icons";
 
 export interface RichTextToolbar {
   /** Shows the toolbar for the selection in `field` (the rich text being edited), or hides it. */

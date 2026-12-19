@@ -12,7 +12,11 @@ async function account(role: User["role"]) {
   const username = `${role}${++users}`;
   const { user } = await createUser({ username, password: PASSWORD, role });
   assert.ok(user);
-  const session: Session = { userId: user.id, role, tokenHash: `hash-${username}` };
+  const session: Session = {
+    userId: user.id,
+    role,
+    tokenHash: `hash-${username}`,
+  };
   return { user, session };
 }
 
@@ -22,7 +26,9 @@ const client = () => `10.0.0.${++users}`;
 test("editors can't change other accounts", async () => {
   const editor = await account("editor");
   const other = await account("editor");
-  const result = await changeAccount(editor.session, client(), other.user.id, { username: "x1" });
+  const result = await changeAccount(editor.session, client(), other.user.id, {
+    username: "x1",
+  });
   assert.deepEqual(result, { status: 403, error: "Only admins can do this" });
 });
 
@@ -42,8 +48,13 @@ test("editors only change the password of their own account", async () => {
 
 test("admins can't change their own role", async () => {
   const { user, session } = await account("admin");
-  const result = await changeAccount(session, client(), user.id, { role: "editor" });
-  assert.deepEqual(result, { status: 422, error: "You can't change your own role" });
+  const result = await changeAccount(session, client(), user.id, {
+    role: "editor",
+  });
+  assert.deepEqual(result, {
+    status: 422,
+    error: "You can't change your own role",
+  });
 });
 
 test("a new password for your own account needs the current one", async () => {
@@ -52,21 +63,28 @@ test("a new password for your own account needs the current one", async () => {
     password: "a-new-password-2",
     currentPassword: "wrong",
   });
-  assert.deepEqual(result, { status: 422, error: "Your current password is incorrect" });
+  assert.deepEqual(result, {
+    status: 422,
+    error: "Your current password is incorrect",
+  });
   assert.ok(await verifyCredentials(user.username, PASSWORD));
 });
 
 test("admins change other accounts without their password", async () => {
   const admin = await account("admin");
   const editor = await account("editor");
-  const result = await changeAccount(admin.session, client(), editor.user.id, { role: "admin" });
+  const result = await changeAccount(admin.session, client(), editor.user.id, {
+    role: "admin",
+  });
   assert.ok("user" in result);
   assert.equal(result.user.role, "admin");
 });
 
 test("unknown accounts are not found", async () => {
   const { session } = await account("admin");
-  const result = await changeAccount(session, client(), 99999, { role: "editor" });
+  const result = await changeAccount(session, client(), 99999, {
+    role: "editor",
+  });
   assert.deepEqual(result, { status: 404, error: "Not found" });
 });
 

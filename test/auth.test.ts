@@ -33,7 +33,11 @@ function signIn(userId: number) {
     header: (_name: string, value: string) => (cookie = value),
   } as unknown as FastifyReply;
   startSession(requestWith({}), reply, userId, "/@cms");
-  return { request: requestWith({ cookie: cookie.split(";")[0] }), reply, cookie };
+  return {
+    request: requestWith({ cookie: cookie.split(";")[0] }),
+    reply,
+    cookie,
+  };
 }
 
 const newUser = async (username: string) =>
@@ -53,7 +57,9 @@ test("the first user is created only while there are no users", async (t) => {
   process.env.NODE_ENV = "development";
   ensureInitialUser();
   assert.equal((await verifyCredentials("admin", "admin"))?.role, "admin");
-  await updateUser((await verifyCredentials("admin", "admin"))!.id, { password: PASSWORD });
+  await updateUser((await verifyCredentials("admin", "admin"))!.id, {
+    password: PASSWORD,
+  });
   ensureInitialUser();
   assert.equal(await verifyCredentials("admin", "admin"), undefined);
 });
@@ -62,7 +68,13 @@ test("createUser validates its input", async () => {
   assert.match((await createUser({ username: "x", password: PASSWORD })).error!, /Usernames/);
   assert.match((await createUser({ username: "short", password: "short" })).error!, /at least/);
   assert.match(
-    (await createUser({ username: "badrole", password: PASSWORD, role: "root" })).error!,
+    (
+      await createUser({
+        username: "badrole",
+        password: PASSWORD,
+        role: "root",
+      })
+    ).error!,
     /role/,
   );
   await newUser("taken");
@@ -121,7 +133,10 @@ test("isCrossSite rejects requests from other sites", () => {
 });
 
 test("confirming a password counts wrong guesses and locks them out", async () => {
-  const { user } = await createUser({ username: "confirmer", password: "correct password" });
+  const { user } = await createUser({
+    username: "confirmer",
+    password: "correct password",
+  });
   assert.equal(await confirmPassword("7.7.7.7", user!.id, "correct password"), "ok");
   for (let i = 0; i < 5; i++) {
     assert.equal(await confirmPassword("7.7.7.7", user!.id, "nope"), "wrong");

@@ -79,7 +79,12 @@ test("folders API creates, renames and deletes folders", async () => {
 
 test("folders API rejects invalid names, unknown folders and non-JSON bodies", async () => {
   assert.equal(
-    (await call(foldersApi, "POST", { body: { name: "  " }, headers: JSON_TYPE })).status,
+    (
+      await call(foldersApi, "POST", {
+        body: { name: "  " },
+        headers: JSON_TYPE,
+      })
+    ).status,
     422,
   );
   assert.equal((await call(foldersApi, "POST", { body: { name: "x" } })).status, 415);
@@ -117,11 +122,18 @@ test("files API uploads, reports duplicates, renames and deletes files", async (
   assert.equal(renamed.status, 200);
   assert.match(renamed.body.name, /^renamed/);
 
-  assert.deepEqual((await call(filesApi, "DELETE", { query: { id } })).body, { ok: true });
+  assert.deepEqual((await call(filesApi, "DELETE", { query: { id } })).body, {
+    ok: true,
+  });
   assert.equal((await call(filesApi, "DELETE", { query: { id } })).status, 404);
   assert.equal(
-    (await call(filesApi, "PATCH", { query: { id }, body: { name: "x" }, headers: JSON_TYPE }))
-      .status,
+    (
+      await call(filesApi, "PATCH", {
+        query: { id },
+        body: { name: "x" },
+        headers: JSON_TYPE,
+      })
+    ).status,
     404,
   );
 });
@@ -158,7 +170,12 @@ test("files API lists the root folder", async () => {
 
 test("preview API renders known page types as uncached HTML", async () => {
   const res = await call(previewApi, "POST", {
-    body: { page: { type: "page", blocks: [{ id: "b1", type: "text", data: { heading: "Hi" } }] } },
+    body: {
+      page: {
+        type: "page",
+        blocks: [{ id: "b1", type: "text", data: { heading: "Hi" } }],
+      },
+    },
     headers: JSON_TYPE,
   });
   assert.equal(res.status, 200);
@@ -169,12 +186,21 @@ test("preview API renders known page types as uncached HTML", async () => {
 
 test("preview API rejects unknown page types and non-JSON bodies", async () => {
   assert.equal(
-    (await call(previewApi, "POST", { body: { page: { type: "nope" } }, headers: JSON_TYPE }))
-      .status,
+    (
+      await call(previewApi, "POST", {
+        body: { page: { type: "nope" } },
+        headers: JSON_TYPE,
+      })
+    ).status,
     422,
   );
   assert.equal(
-    (await call(previewApi, "POST", { body: { page: null }, headers: JSON_TYPE })).status,
+    (
+      await call(previewApi, "POST", {
+        body: { page: null },
+        headers: JSON_TYPE,
+      })
+    ).status,
     422,
   );
   assert.equal((await call(previewApi, "POST", { body: {} })).status, 415);
@@ -192,8 +218,16 @@ test("users API shows editors only their own account", async () => {
     password: "correct-horse-battery",
     role: "editor",
   });
-  const adminSession: Session = { userId: admin!.id, role: "admin", tokenHash: "a" };
-  const editorSession: Session = { userId: editor!.id, role: "editor", tokenHash: "e" };
+  const adminSession: Session = {
+    userId: admin!.id,
+    role: "admin",
+    tokenHash: "a",
+  };
+  const editorSession: Session = {
+    userId: editor!.id,
+    role: "editor",
+    tokenHash: "e",
+  };
 
   const asAdmin = await call(usersApi, "GET", { session: adminSession });
   assert.equal(asAdmin.body.canManage, true);
@@ -214,7 +248,11 @@ test("users API turns refusals into error answers", async () => {
     password: "correct-horse-battery",
     role: "editor",
   });
-  const session: Session = { userId: editor!.id, role: "editor", tokenHash: "e2" };
+  const session: Session = {
+    userId: editor!.id,
+    role: "editor",
+    tokenHash: "e2",
+  };
   const add = await call(usersApi, "POST", {
     session,
     body: { username: "x", password: "y", role: "editor" },
@@ -222,7 +260,10 @@ test("users API turns refusals into error answers", async () => {
   });
   assert.equal(add.status, 403);
   assert.ok(add.body.error);
-  const del = await call(usersApi, "DELETE", { session, query: { id: String(editor!.id) } });
+  const del = await call(usersApi, "DELETE", {
+    session,
+    query: { id: String(editor!.id) },
+  });
   assert.notEqual(del.status, 200);
   assert.equal((await call(usersApi, "PATCH", { session, body: {} })).status, 415);
 });
@@ -233,7 +274,11 @@ test("admins can add and delete accounts through the users API", async () => {
     password: "correct-horse-battery",
     role: "admin",
   });
-  const session: Session = { userId: admin!.id, role: "admin", tokenHash: "a2" };
+  const session: Session = {
+    userId: admin!.id,
+    role: "admin",
+    tokenHash: "a2",
+  };
   const added = await call(usersApi, "POST", {
     session,
     body: { username: "apinew", password: "a-long-password-1", role: "editor" },
@@ -241,6 +286,9 @@ test("admins can add and delete accounts through the users API", async () => {
   });
   assert.equal(added.status, 200);
   assert.equal(added.body.username, "apinew");
-  const del = await call(usersApi, "DELETE", { session, query: { id: String(added.body.id) } });
+  const del = await call(usersApi, "DELETE", {
+    session,
+    query: { id: String(added.body.id) },
+  });
   assert.deepEqual(del.body, { ok: true });
 });

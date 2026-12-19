@@ -7,7 +7,12 @@ export default defineBlock({
   icon: "➜",
   description: "Highlighted panel with buttons",
   fields: {
-    heading: { type: "text", label: "Heading", required: true, default: "Ready to start?" },
+    heading: {
+      type: "text",
+      label: "Heading",
+      required: true,
+      default: "Ready to start?",
+    },
     text: { type: "textarea", label: "Text" },
     buttons: {
       type: "list",

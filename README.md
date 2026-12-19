@@ -15,9 +15,9 @@ All screenshots show the demo site created by `npm run seed`.
 
 ### Signing in and finding a page
 
-| Sign in                                    | Pages                                                         |
-| ------------------------------------------ | ------------------------------------------------------------- |
-| ![Login](docs/screenshots/login.webp)       | ![Page list with type and status](docs/screenshots/pages.webp) |
+| Sign in                               | Pages                                                          |
+| ------------------------------------- | -------------------------------------------------------------- |
+| ![Login](docs/screenshots/login.webp) | ![Page list with type and status](docs/screenshots/pages.webp) |
 
 ### Editing on the page
 
@@ -26,33 +26,33 @@ move, duplicate, delete) and the ＋ buttons to insert a block before or after i
 
 ![Editor with the toolbar and a selected block](docs/screenshots/editor.webp)
 
-| Inline editing: click a text and type, select it to format         | Block dialog for all other fields                                     |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| Inline editing: click a text and type, select it to format                 | Block dialog for all other fields                                     |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | ![Formatting selected text in place](docs/screenshots/inline-editing.webp) | ![Block dialog of the Hero block](docs/screenshots/block-dialog.webp) |
 
-| Block picker                                              | Container blocks: blocks inside sections and columns                  |
-| --------------------------------------------------------- | --------------------------------------------------------------------- |
-| ![Add a block dialog](docs/screenshots/block-picker.webp)  | ![Nested block inside a section](docs/screenshots/container-blocks.webp) |
+| Block picker                                              | Container blocks: blocks inside sections and columns                     |
+| --------------------------------------------------------- | ------------------------------------------------------------------------ |
+| ![Add a block dialog](docs/screenshots/block-picker.webp) | ![Nested block inside a section](docs/screenshots/container-blocks.webp) |
 
-| Choosing an image from the file library                     | Page settings with page-type fields (Article)             |
-| ----------------------------------------------------------- | --------------------------------------------------------- |
-| ![Image picker](docs/screenshots/file-picker.webp)           | ![Page settings drawer](docs/screenshots/page-settings.webp) |
+| Choosing an image from the file library            | Page settings with page-type fields (Article)                |
+| -------------------------------------------------- | ------------------------------------------------------------ |
+| ![Image picker](docs/screenshots/file-picker.webp) | ![Page settings drawer](docs/screenshots/page-settings.webp) |
 
 ### Validation, drafts and history
 
-| Problems are listed before saving and marked on the page   | Drafts stay private until published                 |
-| ---------------------------------------------------------- | --------------------------------------------------- |
+| Problems are listed before saving and marked on the page         | Drafts stay private until published                            |
+| ---------------------------------------------------------------- | -------------------------------------------------------------- |
 | ![Validation error on a block](docs/screenshots/validation.webp) | ![Draft page with Publish button](docs/screenshots/draft.webp) |
 
 | History: preview an earlier version and restore it |
 | -------------------------------------------------- |
-| ![History drawer](docs/screenshots/history.webp)    |
+| ![History drawer](docs/screenshots/history.webp)   |
 
 ### File library and users
 
-| File library with folders                             | Users and roles                             |
-| ----------------------------------------------------- | ------------------------------------------- |
-| ![File library](docs/screenshots/file-library.webp)    | ![User list](docs/screenshots/users.webp)    |
+| File library with folders                           | Users and roles                           |
+| --------------------------------------------------- | ----------------------------------------- |
+| ![File library](docs/screenshots/file-library.webp) | ![User list](docs/screenshots/users.webp) |
 
 ### The published site
 
@@ -94,11 +94,11 @@ rebuild. `/health` answers `{ "status": 200 }` for load balancers and uptime che
 
 Settings come from environment variables (see `.env.example`):
 
-| Variable             | Default         | Meaning                                                    |
-| -------------------- | --------------- | ---------------------------------------------------------- |
-| `CMS_DB`             | `data/cms.db`   | SQLite database                                            |
-| `CMS_FILES`          | `data/files`    | uploaded files                                             |
-| `CMS_ADMIN_PASSWORD` | –               | password of the first user `admin` (at least 10 characters) |
+| Variable             | Default       | Meaning                                                     |
+| -------------------- | ------------- | ----------------------------------------------------------- |
+| `CMS_DB`             | `data/cms.db` | SQLite database                                             |
+| `CMS_FILES`          | `data/files`  | uploaded files                                              |
+| `CMS_ADMIN_PASSWORD` | –             | password of the first user `admin` (at least 10 characters) |
 
 Back up `data/` (or the two paths above): it holds all content. Behind a reverse proxy, set
 `trustProxy` in `jeasx.config.js` so login limits see the real client address. Security
@@ -282,16 +282,16 @@ The editor dialog, validation, inline editing and preview pick it up automatical
 
 ### Field types
 
-| Type                   | Value            | Notes                                                                                                                |
-| ---------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `text`, `textarea`     | string           | editable on the page via `field()`                                                                                   |
+| Type                   | Value            | Notes                                                                                                                                                |
+| ---------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `text`, `textarea`     | string           | editable on the page via `field()`                                                                                                                   |
 | `richtext`             | string           | `**bold**`, `*italic*`, `[link](/url)`, `- ` lists, `\*` keeps a marker as text; render with `<RichText text={…} />` from `@cms/universal/rich-text` |
-| `url`, `image`, `file` | string           | only http(s), mailto and relative URLs; `image` and `file` get upload and file picker (`image` offers images only)   |
-| `number`, `boolean`    | number, boolean  |                                                                                                                      |
-| `date`                 | string           | `YYYY-MM-DD` (empty if not set); edited with the browser's date picker                                               |
-| `select`               | string           | needs `options: [{ value, label }]`                                                                                  |
-| `list`                 | array of objects | item fields in `fields`, optional `itemLabel`                                                                        |
-| `blocks`               | array of blocks  | nested blocks, allowed types in `blocks: [...]`                                                                      |
+| `url`, `image`, `file` | string           | only http(s), mailto and relative URLs; `image` and `file` get upload and file picker (`image` offers images only)                                   |
+| `number`, `boolean`    | number, boolean  |                                                                                                                                                      |
+| `date`                 | string           | `YYYY-MM-DD` (empty if not set); edited with the browser's date picker                                                                               |
+| `select`               | string           | needs `options: [{ value, label }]`                                                                                                                  |
+| `list`                 | array of objects | item fields in `fields`, optional `itemLabel`                                                                                                        |
+| `blocks`               | array of blocks  | nested blocks, allowed types in `blocks: [...]`                                                                                                      |
 
 Every field has a `label`; `required`, `default` and `help` are optional.
 
@@ -344,39 +344,39 @@ database they are stored flat in the `content` column, so queries read them dire
 
 ## The core (`src/@cms/`)
 
-| What                                          | Where                                                                                                  |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Block and page type registry, nesting rules   | `universal/blocks.ts`, `universal/block-tree.ts`, `universal/block-data.ts`                                  |
-| Field types and validation of content         | `universal/fields.ts`                                                                                    |
-| Validation of the site configuration          | `content/config-validation.ts`                                                                         |
-| Pages, their validation and revisions         | `content/pages.ts`, `content/page-validation.ts`, `content/revisions.ts`                               |
-| Database connection, helpers and schema       | `core/db.ts`, `core/schema.ts`, `core/storage.ts`                                                      |
-| Applying the site's configuration             | `configure.ts`, `core/site.ts`                                                                         |
-| Files, folders, URLs (`/files/<hash>/<name>`) | `media/files.ts`, `media/folders.ts`, `media/mime.ts`, `universal/file-url.ts`                             |
-| Admin guards: sessions, CSRF protection       | `[...guard].ts`, `api/[...guard].ts`, `auth/sessions.ts`                                               |
-| User accounts and the rules for changing them | `auth/users.ts`, `auth/account-changes.ts`                                                             |
-| Rendering of pages and file downloads         | `render/render-blocks.tsx`, `media/file-download.ts`                                                   |
-| Editor canvas                                 | `render/render-canvas.tsx`, `render/canvas-controls.tsx`                                               |
-| Admin pages, login, JSON APIs                 | `[*].tsx`, `api/[*].ts`                                                                                |
+| What                                          | Where                                                                                                 |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Block and page type registry, nesting rules   | `universal/blocks.ts`, `universal/block-tree.ts`, `universal/block-data.ts`                           |
+| Field types and validation of content         | `universal/fields.ts`                                                                                 |
+| Validation of the site configuration          | `content/config-validation.ts`                                                                        |
+| Pages, their validation and revisions         | `content/pages.ts`, `content/page-validation.ts`, `content/revisions.ts`                              |
+| Database connection, helpers and schema       | `core/db.ts`, `core/schema.ts`, `core/storage.ts`                                                     |
+| Applying the site's configuration             | `configure.ts`, `core/site.ts`                                                                        |
+| Files, folders, URLs (`/files/<hash>/<name>`) | `media/files.ts`, `media/folders.ts`, `media/mime.ts`, `universal/file-url.ts`                        |
+| Admin guards: sessions, CSRF protection       | `[...guard].ts`, `api/[...guard].ts`, `auth/sessions.ts`                                              |
+| User accounts and the rules for changing them | `auth/users.ts`, `auth/account-changes.ts`                                                            |
+| Rendering of pages and file downloads         | `render/render-blocks.tsx`, `media/file-download.ts`                                                  |
+| Editor canvas                                 | `render/render-canvas.tsx`, `render/canvas-controls.tsx`                                              |
+| Admin pages, login, JSON APIs                 | `[*].tsx`, `api/[*].ts`                                                                               |
 | Admin in the browser                          | `browser/editor/`, `browser/file-library/`, `browser/user-admin/`, `browser/files/`, `browser/utils/` |
-| Used by server and browser alike              | `universal/`: the above plus `rich-text.tsx`, `slug.ts`, `text.ts`, `account-limits.ts`, `icons.tsx` |
+| Used by server and browser alike              | `universal/`: the above plus `rich-text.tsx`, `slug.ts`, `text.ts`, `account-limits.ts`, `icons.tsx`  |
 
 ### Architecture
 
 Route files stay thin: they read the request, call a module and answer. The modules below them
 form layers, and `test/architecture.test.ts` fails when a dependency points the wrong way:
 
-| Layer          | Responsibility                                | May use at runtime                 |
-| -------------- | --------------------------------------------- | ---------------------------------- |
-| routes         | HTTP: `[*].tsx`, `api/[*].ts`, guards         | every layer except `browser`       |
-| `configure.ts` | connects the site's configuration to the core | every layer except `browser`       |
-| `render/`      | server-side JSX for pages, canvas and admin   | `content/`, `core/`, `universal/`     |
-| `content/`     | pages, revisions, configuration checks        | `core/`, `universal/`                 |
-| `media/`       | uploaded files and folders                    | `core/`, `universal/`                 |
-| `auth/`        | users, sessions and login limits              | `core/`, `universal/`                 |
-| `core/`        | database, HTTP helpers, configuration         | `universal/`                          |
-| `browser/`     | the admin's browser apps, one folder per app  | `universal/`                          |
-| `universal/`      | everything server and browser both use: blocks, fields, rich text, icons | only itself, no Node.js or packages |
+| Layer          | Responsibility                                                           | May use at runtime                  |
+| -------------- | ------------------------------------------------------------------------ | ----------------------------------- |
+| routes         | HTTP: `[*].tsx`, `api/[*].ts`, guards                                    | every layer except `browser`        |
+| `configure.ts` | connects the site's configuration to the core                            | every layer except `browser`        |
+| `render/`      | server-side JSX for pages, canvas and admin                              | `content/`, `core/`, `universal/`   |
+| `content/`     | pages, revisions, configuration checks                                   | `core/`, `universal/`               |
+| `media/`       | uploaded files and folders                                               | `core/`, `universal/`               |
+| `auth/`        | users, sessions and login limits                                         | `core/`, `universal/`               |
+| `core/`        | database, HTTP helpers, configuration                                    | `universal/`                        |
+| `browser/`     | the admin's browser apps, one folder per app                             | `universal/`                        |
+| `universal/`   | everything server and browser both use: blocks, fields, rich text, icons | only itself, no Node.js or packages |
 
 Browser code reaches the server only through the JSON APIs; it may import types from
 every layer, but runtime code only from `universal/`. Whatever both sides need lives there,

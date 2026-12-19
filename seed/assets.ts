@@ -42,21 +42,37 @@ export function seedFiles(db: DatabaseSync) {
   const images: Record<string, [number, GradientOptions]> = {
     aurora: [
       backgrounds,
-      { colors: ["#1e1b4b", "#4338ca", "#22d3ee"], glow: [0.75, 0.25], waves: 3 },
+      {
+        colors: ["#1e1b4b", "#4338ca", "#22d3ee"],
+        glow: [0.75, 0.25],
+        waves: 3,
+      },
     ],
     ocean: [
       backgrounds,
-      { colors: ["#082f49", "#0369a1", "#67e8f9"], glow: [0.5, 0.15], waves: 5 },
+      {
+        colors: ["#082f49", "#0369a1", "#67e8f9"],
+        glow: [0.5, 0.15],
+        waves: 5,
+      },
     ],
     sunset: [nature, { colors: ["#7c2d12", "#f97316", "#fde68a"], glow: [0.3, 0.7], waves: 2 }],
     forest: [nature, { colors: ["#052e16", "#15803d", "#bef264"], glow: [0.2, 0.3], waves: 4 }],
     studio: [
       illustrations,
-      { colors: ["#2e1065", "#7c3aed", "#f0abfc"], glow: [0.65, 0.55], waves: 0 },
+      {
+        colors: ["#2e1065", "#7c3aed", "#f0abfc"],
+        glow: [0.65, 0.55],
+        waves: 0,
+      },
     ],
     team: [
       illustrations,
-      { colors: ["#450a0a", "#e11d48", "#fdba74"], glow: [0.85, 0.8], waves: 2 },
+      {
+        colors: ["#450a0a", "#e11d48", "#fdba74"],
+        glow: [0.85, 0.8],
+        waves: 2,
+      },
     ],
   };
   const img = Object.fromEntries(

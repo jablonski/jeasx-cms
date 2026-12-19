@@ -15,7 +15,10 @@ export type AccountRefusal = { status: number; error: string };
 /** The changed user, or why nothing was changed. */
 export type AccountChange = { user: User } | AccountRefusal;
 
-const ADMINS_ONLY: AccountRefusal = { status: 403, error: "Only admins can do this" };
+const ADMINS_ONLY: AccountRefusal = {
+  status: 403,
+  error: "Only admins can do this",
+};
 
 /** Creates an account: only admins can do this. */
 export async function addAccount(
@@ -69,7 +72,10 @@ export async function changeAccount(
   if (isSelf && body.password) {
     const confirmed = await confirmPassword(ip, session.userId, String(body.currentPassword ?? ""));
     if (confirmed === "locked") {
-      return { status: 429, error: "Too many failed attempts. Please try again later." };
+      return {
+        status: 429,
+        error: "Too many failed attempts. Please try again later.",
+      };
     }
     if (confirmed === "wrong") {
       return { status: 422, error: "Your current password is incorrect" };

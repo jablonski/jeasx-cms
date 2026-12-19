@@ -3,7 +3,10 @@ export function formatTime(value: string) {
   const date = new Date(`${value.replace(" ", "T")}Z`);
   return Number.isNaN(date.getTime())
     ? value
-    : date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+    : date.toLocaleString(undefined, {
+        dateStyle: "medium",
+        timeStyle: "short",
+      });
 }
 
 /** Converts times rendered on the server, which doesn't know the viewer's time zone. */

@@ -19,7 +19,13 @@ function run(
     send: () => reply,
     redirect: (url: string, code: number) => ((res.status = code), (res.redirect = url), reply),
   };
-  const request = { method, path, url: path, headers, route: "/@cms/[...guard]" };
+  const request = {
+    method,
+    path,
+    url: path,
+    headers,
+    route: "/@cms/[...guard]",
+  };
   guard.call({}, { request, reply });
   return res;
 }

@@ -15,7 +15,10 @@ export function createUploads({ state, setAt, fieldAt, markDirty, render }: Edit
 
   async function upload(path: string, file: File) {
     if (fieldAt(path)?.type === "image" && !isImageFile(file)) {
-      await alertDialog({ title: "Not an image", message: `${file.name} is not an image.` });
+      await alertDialog({
+        title: "Not an image",
+        message: `${file.name} is not an image.`,
+      });
       return;
     }
     const box = document.querySelector(`[data-drop-path="${CSS.escape(path)}"]`);
@@ -26,7 +29,10 @@ export function createUploads({ state, setAt, fieldAt, markDirty, render }: Edit
     if (res.ok) {
       setFileUrl(path, res.data.url);
     } else {
-      await alertDialog({ title: "Upload failed", message: `${file.name}: ${res.error}` });
+      await alertDialog({
+        title: "Upload failed",
+        message: `${file.name}: ${res.error}`,
+      });
     }
   }
 

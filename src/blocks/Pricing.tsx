@@ -18,7 +18,11 @@ export default defineBlock({
         price: { type: "text", label: "Price", required: true },
         period: { type: "text", label: "Period", help: "e.g. per month" },
         description: { type: "text", label: "Description" },
-        features: { type: "textarea", label: "Features", help: "One feature per line" },
+        features: {
+          type: "textarea",
+          label: "Features",
+          help: "One feature per line",
+        },
         buttonLabel: { type: "text", label: "Button label" },
         buttonUrl: { type: "url", label: "Button link" },
         highlighted: { type: "boolean", label: "Highlight this plan" },

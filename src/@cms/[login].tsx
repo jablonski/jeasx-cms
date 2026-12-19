@@ -44,7 +44,12 @@ export default async function (this: ThisContext, { request, reply }: RouteProps
   }
   if (attempt.outcome === "failed") {
     reply.status(401);
-    return LoginPage({ cmsPath, next, username, error: "Incorrect username or password." });
+    return LoginPage({
+      cmsPath,
+      next,
+      username,
+      error: "Incorrect username or password.",
+    });
   }
 
   startSession(request, reply, attempt.value.id, cmsPath);

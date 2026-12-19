@@ -14,7 +14,11 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import "./setup";
 
-const text = (id: string) => ({ id, type: "text", data: { heading: id, link: "" } });
+const text = (id: string) => ({
+  id,
+  type: "text",
+  data: { heading: id, link: "" },
+});
 const draft = () => ({
   type: "page",
   description: "Meta",
@@ -29,7 +33,10 @@ test("getAt and setAt follow data paths", () => {
 });
 
 test("locate finds nested blocks", () => {
-  assert.deepEqual(locate(draft(), "b"), { path: "blocks.1.data.blocks", index: 0 });
+  assert.deepEqual(locate(draft(), "b"), {
+    path: "blocks.1.data.blocks",
+    index: 0,
+  });
   assert.equal(locate(draft(), "missing"), null);
 });
 
@@ -47,7 +54,10 @@ test("blockOfPath finds the innermost block of a field", () => {
     path: "blocks.1.data.blocks",
     index: 0,
   });
-  assert.deepEqual(blockOfPath("blocks.2.data.dataLabel"), { path: "blocks", index: 2 });
+  assert.deepEqual(blockOfPath("blocks.2.data.dataLabel"), {
+    path: "blocks",
+    index: 2,
+  });
   assert.deepEqual(blockOfPath("blocks.3"), { path: "blocks", index: 3 });
   assert.equal(blockOfPath("description"), null);
 });

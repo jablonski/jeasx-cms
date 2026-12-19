@@ -2,12 +2,18 @@
 
 /** Types recognized by their content: a matching file name alone is not trusted for these. */
 const SIGNATURES: Record<string, { mime: string; test: (b: Buffer) => boolean }> = {
-  jpg: { mime: "image/jpeg", test: (b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff },
+  jpg: {
+    mime: "image/jpeg",
+    test: (b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff,
+  },
   png: {
     mime: "image/png",
     test: (b) => b.subarray(0, 8).equals(Buffer.from("89504e470d0a1a0a", "hex")),
   },
-  gif: { mime: "image/gif", test: (b) => b.subarray(0, 4).toString("latin1") === "GIF8" },
+  gif: {
+    mime: "image/gif",
+    test: (b) => b.subarray(0, 4).toString("latin1") === "GIF8",
+  },
   webp: {
     mime: "image/webp",
     test: (b) =>
@@ -20,7 +26,10 @@ const SIGNATURES: Record<string, { mime: string; test: (b: Buffer) => boolean }>
       b.subarray(4, 8).toString("latin1") === "ftyp" &&
       /^avi[fs]$/.test(b.subarray(8, 12).toString("latin1")),
   },
-  pdf: { mime: "application/pdf", test: (b) => b.subarray(0, 5).toString("latin1") === "%PDF-" },
+  pdf: {
+    mime: "application/pdf",
+    test: (b) => b.subarray(0, 5).toString("latin1") === "%PDF-",
+  },
 };
 
 /**

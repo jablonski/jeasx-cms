@@ -158,7 +158,11 @@ function sanitizeValue(field: Field, raw: unknown, where: FieldLocation): unknow
       return field.options.some((o) => o.value === raw) ? raw : defaultValue(field);
     case "list":
       return (Array.isArray(raw) ? raw : []).map((item, i) => {
-        const options = { prefix: `${label} #${i + 1} › `, nested, at: `${path}.${i}` };
+        const options = {
+          prefix: `${label} #${i + 1} › `,
+          nested,
+          at: `${path}.${i}`,
+        };
         const result = sanitize(field.fields, item, options);
         errors.push(...result.errors);
         return result.value;

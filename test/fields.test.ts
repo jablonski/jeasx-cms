@@ -5,12 +5,21 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 test("page types can't have blocks fields, which could not be stored", () => {
-  const block = { type: "text", label: "Text", fields: {}, Component: () => null };
+  const block = {
+    type: "text",
+    label: "Text",
+    fields: {},
+    Component: () => null,
+  };
   const nested = { type: "blocks", label: "Nested", blocks: ["text"] };
-  const pageType = (fields: object) => ({ page: { label: "Page", fields, blocks: ["text"] } });
+  const pageType = (fields: object) => ({
+    page: { label: "Page", fields, blocks: ["text"] },
+  });
 
   assert.match(validateBlocks([block], pageType({ nested }))[0], /aren't supported/);
-  const inList = { items: { type: "list", label: "Items", fields: { nested } } };
+  const inList = {
+    items: { type: "list", label: "Items", fields: { nested } },
+  };
   assert.match(validateBlocks([block], pageType(inList))[0], /aren't supported/);
   assert.deepEqual(validateBlocks([{ ...block, fields: { nested } }], pageType({})), []);
 });
@@ -57,7 +66,11 @@ test("sanitize coerces values and drops unknown keys", () => {
 });
 
 test("sanitize falls back to defaults for invalid values", () => {
-  const { value } = sanitize(fields, { title: "x", count: "abc", kind: "nope" });
+  const { value } = sanitize(fields, {
+    title: "x",
+    count: "abc",
+    kind: "nope",
+  });
   assert.equal(value.count, 3);
   assert.equal(value.kind, "a");
 });

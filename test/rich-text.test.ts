@@ -23,7 +23,7 @@ test("a backslash keeps markers as text", async () => {
   assert.equal(await render("2 \\* 3 \\*x\\*"), "<p>2 * 3 *x*</p>");
   assert.equal(await render("\\[a\\](/b)"), "<p>[a](/b)</p>");
   assert.equal(await render("**a \\** b**"), "<p><strong>a ** b</strong></p>");
-  assert.equal(await render("\\- one\n\\- two"), "<p>- one<br>- two</p>");
+  assert.equal(await render("\\- one\n\\- two"), "<p>- one<br/>- two</p>");
   assert.equal(await render("C:\\\\temp \\x"), "<p>C:\\temp \\x</p>");
   assert.equal(await render("[a \\] b](/c)"), '<p><a href="/c">a ] b</a></p>');
 });

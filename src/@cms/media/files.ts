@@ -43,7 +43,10 @@ export interface Listing {
 }
 
 /** An upload as answered by the API; a file stored already says where it is. */
-export type UploadedFile = StoredFile & { duplicate?: boolean; folderName?: string | null };
+export type UploadedFile = StoredFile & {
+  duplicate?: boolean;
+  folderName?: string | null;
+};
 
 const FILENAME = /^[a-f0-9]{16}\.[a-z0-9]{1,16}$/;
 

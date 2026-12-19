@@ -48,6 +48,9 @@ test("unreachable servers are reported with status 0", async (t) => {
 });
 
 test("splitUrl separates the path from the query", () => {
-  assert.deepEqual(splitUrl("/a/?b=1?c"), { pathname: "/a/", search: "?b=1?c" });
+  assert.deepEqual(splitUrl("/a/?b=1?c"), {
+    pathname: "/a/",
+    search: "?b=1?c",
+  });
   assert.deepEqual(splitUrl("/a"), { pathname: "/a", search: "" });
 });

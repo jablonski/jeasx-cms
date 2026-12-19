@@ -21,7 +21,12 @@ test("validateBlocks reports every problem", () => {
     choice: { type: "select", label: "Choice", options: [] },
   };
   const errors = validateBlocks([block({ fields }), block()], {
-    page: { label: "Page", fields: {}, blocks: ["missing"], initialBlocks: ["other"] },
+    page: {
+      label: "Page",
+      fields: {},
+      blocks: ["missing"],
+      initialBlocks: ["other"],
+    },
   });
   for (const problem of [
     /unknown type "nope"/,

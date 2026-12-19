@@ -102,9 +102,7 @@ export function recordSuccess(ip: string, username: string) {
 }
 
 type Attempt<T> =
-  | { outcome: "locked"; retryAfter: number }
-  | { outcome: "failed" }
-  | { outcome: "ok"; value: T };
+  { outcome: "locked"; retryAfter: number } | { outcome: "failed" } | { outcome: "ok"; value: T };
 
 /**
  * Checks credentials within the limits. The failure is counted up front, so parallel

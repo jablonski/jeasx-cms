@@ -100,9 +100,11 @@ export function confirmDialog(options: DialogOptions): Promise<boolean> {
 
 /** Shows a message with a single button. */
 export function alertDialog(options: Omit<DialogOptions, "cancelLabel">) {
-  return confirmDialog({ confirmLabel: "OK", ...options, cancelLabel: null }).then(
-    (): void => undefined,
-  );
+  return confirmDialog({
+    confirmLabel: "OK",
+    ...options,
+    cancelLabel: null,
+  }).then((): void => undefined);
 }
 
 /** Asks for a line of text. Resolves the trimmed text, or null if cancelled. */

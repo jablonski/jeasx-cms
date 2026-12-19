@@ -28,7 +28,10 @@ export function createHistory({ state, select }: Editor, drawer: DrawerControlle
   async function show() {
     const res = await request<Revision[]>("GET", `api/pages?id=${state.page.id}&revisions`);
     if (!res.ok) {
-      return alertDialog({ title: "Could not load history", message: res.error });
+      return alertDialog({
+        title: "Could not load history",
+        message: res.error,
+      });
     }
     const content = () =>
       structuredClone({
@@ -38,7 +41,13 @@ export function createHistory({ state, select }: Editor, drawer: DrawerControlle
         blocks: state.page.blocks,
       });
     const current = content();
-    revisions = { list: res.data, selected: null, loading: false, current, wasDirty: state.dirty };
+    revisions = {
+      list: res.data,
+      selected: null,
+      loading: false,
+      current,
+      wasDirty: state.dirty,
+    };
     select(null);
     drawer.open({
       modal: false, // the page stays scrollable to compare versions
@@ -46,7 +55,11 @@ export function createHistory({ state, select }: Editor, drawer: DrawerControlle
       // What was saved is the current version from now on.
       onSaved: (saved) => {
         if (revisions) {
-          Object.assign(revisions, { current: saved, selected: null, wasDirty: false });
+          Object.assign(revisions, {
+            current: saved,
+            selected: null,
+            wasDirty: false,
+          });
         }
       },
       view: () =>
@@ -84,7 +97,10 @@ export function createHistory({ state, select }: Editor, drawer: DrawerControlle
     }
     revisions.loading = false;
     if (!res.ok) {
-      return alertDialog({ title: "Could not load version", message: res.error });
+      return alertDialog({
+        title: "Could not load version",
+        message: res.error,
+      });
     }
     const { title, slug, blocks } = res.data;
     // the fields of the page type as they are now (the version may predate some)
