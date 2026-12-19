@@ -14,8 +14,6 @@
     "outDir": "dist",
     "jsx": "react-jsx",
     "jsxImportSource": "jsx-async-runtime",
-    "allowSyntheticDefaultImports": true,
-    "esModuleInterop": true,
     "isolatedModules": true,
     "resolveJsonModule": true,
     "paths": {
