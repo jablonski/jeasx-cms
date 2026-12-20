@@ -53,7 +53,7 @@ function parse(html: string): NodeLike {
 }
 
 const toMarkdown = (html: string) => htmlToMarkdown(parse(html));
-const render = async (text: string) => jsxToString(RichText({ text }) as any) as Promise<string>;
+const render = async (text: string) => jsxToString(RichText({ text })) as Promise<string>;
 
 test("markdown survives the round trip through the rendered HTML", async () => {
   for (const text of [

@@ -115,13 +115,13 @@ test("missing values get the default of their field", () => {
       fields: { a: { type: "text", label: "A" } },
     },
   } as const;
-  assert.deepEqual(sanitize(fields as any, {}).value, {
+  assert.deepEqual(sanitize(fields, {}).value, {
     text: "Read more",
     flag: true,
     link: "/start",
     items: [{ a: "x" }],
   });
-  assert.deepEqual(sanitize(fields as any, { text: "", flag: false, link: "", items: [] }).value, {
+  assert.deepEqual(sanitize(fields, { text: "", flag: false, link: "", items: [] }).value, {
     text: "",
     flag: false,
     link: "",

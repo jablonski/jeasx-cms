@@ -1,6 +1,7 @@
 import { request } from "@cms/browser/utils/http";
 import { bodyOf, queryOf, splitUrl } from "@cms/core/http";
 import { parseId } from "@cms/core/id";
+import type { FastifyRequest } from "fastify";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
@@ -13,12 +14,12 @@ test("parseId only accepts positive whole numbers", () => {
 
 test("bodyOf ignores JSON that isn't an object", () => {
   for (const body of [5, "text", [1], null]) {
-    assert.deepEqual(bodyOf({ body } as any), {});
+    assert.deepEqual(bodyOf({ body } as FastifyRequest), {});
   }
 });
 
 test("queryOf uses the first value of a repeated parameter", () => {
-  const query = queryOf({ query: { id: ["7", "8"], force: "1" } } as any);
+  const query = queryOf({ query: { id: ["7", "8"], force: "1" } } as FastifyRequest);
   assert.deepEqual(query, { id: "7", force: "1" });
 });
 

@@ -2,6 +2,7 @@ import { ROLE_LABELS } from "@cms/browser/user-admin/user-roles";
 import { toHtml } from "@cms/browser/utils/to-html";
 import { cacheBuster } from "@cms/core/cache-buster";
 import { dbPath, filesDir } from "@cms/core/storage";
+import type { ThisContext } from "@cms/core/types";
 import Layout from "@cms/render/admin-layout";
 import Blocks from "@cms/render/render-blocks";
 import { renderCanvas } from "@cms/render/render-canvas";
@@ -23,15 +24,15 @@ const blocks = [
 ];
 
 test("Blocks renders known blocks and skips unknown ones", async () => {
-  const html = await jsxToString(Blocks({ blocks }) as any);
+  const html = await jsxToString(Blocks({ blocks }));
   assert.match(html, /data-block-id="a"/);
   assert.match(html, /data-block-id="c"/);
   assert.doesNotMatch(html, /data-block-id="b"/);
 });
 
 test("Blocks accepts data that isn't a list of blocks", async () => {
-  assert.equal(await jsxToString(Blocks({ blocks: null }) as any), "");
-  assert.equal(await jsxToString(Blocks({ blocks: "nonsense" }) as any), "");
+  assert.equal(await jsxToString(Blocks({ blocks: null })), "");
+  assert.equal(await jsxToString(Blocks({ blocks: "nonsense" })), "");
 });
 
 test("renderCanvas renders editor controls for every block", async () => {
@@ -58,7 +59,7 @@ test("shared creates its value once per key", () => {
   const second = shared(key, () => ({ n: ++calls }));
   assert.equal(first, second);
   assert.equal(calls, 1);
-  delete (globalThis as any)[key];
+  Reflect.deleteProperty(globalThis, key);
 });
 
 test("storage paths come from the environment with defaults", () => {
@@ -89,8 +90,8 @@ test("constants for accounts are consistent", () => {
 
 test("the admin header highlights the section of the request", async () => {
   const highlighted = async (path: string) => {
-    const ctx = { cmsPath: "/@cms", request: { path } } as any;
-    const html = await jsxToString.call(ctx, Layout.call(ctx, { title: "t" }) as any);
+    const ctx = { cmsPath: "/@cms", request: { path } } as unknown as ThisContext;
+    const html = await jsxToString.call(ctx, Layout.call(ctx, { title: "t" }));
     return html.match(/<a [^>]*aria-current="page"[^>]*>\s*(\w+)/)?.[1];
   };
 

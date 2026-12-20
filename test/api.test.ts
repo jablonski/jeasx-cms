@@ -1,5 +1,7 @@
 import type { Session } from "@cms/auth/sessions";
 import { createUser } from "@cms/auth/users";
+import type { RouteProps, ThisContext } from "@cms/core/types";
+import type { FastifyReply } from "fastify";
 import assert from "node:assert/strict";
 import { Readable } from "node:stream";
 import { test } from "node:test";
@@ -13,7 +15,7 @@ const JSON_TYPE = { "content-type": "application/json" };
 
 /** Calls a route with a fake request and records what it answers. */
 async function call(
-  route: (...args: any[]) => unknown,
+  route: (this: ThisContext, props: RouteProps) => unknown,
   method: string,
   {
     query = {},
@@ -31,16 +33,20 @@ async function call(
     status: 200,
     type: "",
     headers: {} as Record<string, string>,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- each route answers with its own shape
     body: undefined as any,
   };
-  const reply: any = {
+  const reply = {
     status: (code: number) => ((res.status = code), reply),
     header: (name: string, value: string) => ((res.headers[name] = value), reply),
     type: (type: string) => ((res.type = type), reply),
     send: (data: unknown) => ((res.body = data), reply),
-  };
+  } as unknown as FastifyReply;
   const request = { method, query, body, headers, ip: "127.0.0.1" };
-  const result = await route.call({ session }, { request, reply });
+  const result = await route.call(
+    { session } as ThisContext,
+    { request, reply } as unknown as RouteProps,
+  );
   if (result !== reply) {
     res.body = result;
   }

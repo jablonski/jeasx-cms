@@ -1,7 +1,9 @@
 import db from "@cms/core/db";
+import type { RouteProps } from "@cms/core/types";
 import download from "@cms/media/download";
 import { saveFile } from "@cms/media/files";
 import { detectType } from "@cms/media/mime";
+import type { FastifyReply } from "fastify";
 import assert from "node:assert/strict";
 import { Readable } from "node:stream";
 import { test } from "node:test";
@@ -14,17 +16,17 @@ async function get(path: string, headers: Record<string, string> = {}, query: ob
     headers: {} as Record<string, unknown>,
     body: undefined as unknown,
   };
-  const reply: any = {
+  const reply = {
     status: (code: number) => ((res.status = code), reply),
     type: (value: string) => ((res.headers["content-type"] = value), reply),
     header: (name: string, value: unknown) => ((res.headers[name.toLowerCase()] = value), reply),
     send: (body: unknown) => ((res.body = body), reply),
-  };
+  } as unknown as FastifyReply;
   const raw = { method: "GET", headers };
   const result = await download({
     request: { ...raw, raw, path, query },
     reply,
-  } as any);
+  } as unknown as RouteProps);
   if (result instanceof Readable) {
     res.body = Buffer.concat(await result.toArray());
   } else if (result !== reply) {
@@ -73,16 +75,16 @@ test("uploaded JavaScript can't be loaded as a script", async () => {
   const { file } = await saveFile(Buffer.from("alert('stored earlier')"), "old.js");
   db().prepare("UPDATE files SET mime = 'text/javascript' WHERE id = ?").run(file!.id);
   let type = "";
-  const reply: any = {
+  const reply = {
     type: (value: string) => ((type = value), reply),
     header: () => reply,
     status: () => reply,
     removeHeader: () => reply,
     send: () => reply,
-  };
+  } as unknown as FastifyReply;
   const path = new URL(file!.url, "http://x").pathname;
   const raw = { method: "HEAD", headers: {} };
-  await download({ request: { ...raw, raw, path, query: {} }, reply } as any);
+  await download({ request: { ...raw, raw, path, query: {} }, reply } as unknown as RouteProps);
   assert.equal(type, "application/octet-stream");
 });
 

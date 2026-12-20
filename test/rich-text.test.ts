@@ -3,7 +3,7 @@ import { jsxToString } from "jsx-async-runtime";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-const render = (text: string) => jsxToString(RichText({ text }) as any);
+const render = (text: string) => jsxToString(RichText({ text }));
 
 test("RichText formats paragraphs, lists and inline styles", async () => {
   assert.equal(

@@ -6,7 +6,7 @@
 
 import { FIELD_TYPES as TYPES } from "@cms/universal/fields";
 
-// biome-ignore lint/suspicious/noExplicitAny: this file exists to inspect values of unknown shape
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- this file exists to inspect values of unknown shape
 type Unchecked = any;
 
 const FIELD_TYPES = new Set<string>(TYPES);

@@ -63,7 +63,7 @@ test("blockOfPath finds the innermost block of a field", () => {
 });
 
 test("renewIds replaces the ids of nested blocks", () => {
-  const copy = renewIds(structuredClone(draft().blocks[1])) as any;
+  const copy = renewIds({ id: "s", type: "section", data: { blocks: [text("b")] } });
   assert.notEqual(copy.id, "s");
   assert.notEqual(copy.data.blocks[0].id, "b");
 });

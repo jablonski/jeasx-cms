@@ -25,7 +25,7 @@ export interface BlockDefinition {
    *   optional elements that are empty. Supported for text, textarea and richtext fields;
    *   names may point into lists, e.g. `field("items.0.title")`.
    */
-  // biome-ignore lint/suspicious/noExplicitAny: each block declares its own props (see defineBlock)
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- each block declares its own props (see defineBlock)
   Component: (data: any) => any;
 }
 

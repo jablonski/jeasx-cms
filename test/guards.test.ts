@@ -1,3 +1,5 @@
+import type { RouteProps, ThisContext } from "@cms/core/types";
+import type { FastifyReply } from "fastify";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import adminGuard from "../src/@cms/[...guard]";
@@ -7,18 +9,18 @@ import "./setup";
 process.env.CMS_ADMIN_PASSWORD = "a password for the tests";
 
 function run(
-  guard: (...args: any[]) => unknown,
+  guard: (this: ThisContext, props: RouteProps) => unknown,
   method: string,
   path: string,
   headers: object = {},
 ) {
   const res = { status: 200, redirect: "" };
-  const reply: any = {
+  const reply = {
     header: () => reply,
     status: (code: number) => ((res.status = code), reply),
     send: () => reply,
     redirect: (url: string, code: number) => ((res.status = code), (res.redirect = url), reply),
-  };
+  } as unknown as FastifyReply;
   const request = {
     method,
     path,
@@ -26,7 +28,7 @@ function run(
     headers,
     route: "/@cms/[...guard]",
   };
-  guard.call({}, { request, reply });
+  guard.call({} as ThisContext, { request, reply } as unknown as RouteProps);
   return res;
 }
 
